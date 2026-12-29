@@ -1,0 +1,14 @@
+# Nhật ký làm việc với AI (giữ - sửa - loại bỏ)
+
+| Đoạn mã AI viết | Quyết định | Lý do | Bằng chứng |
+|---|---|---|---|
+| Phần B: `.contact-layout` đổi sang `flex-direction: row; align-items: flex-start; gap: 48px;` ở `1024px` với `.contact-info { flex: 1; }` và `.contact-form { flex: 2; }` | Giữ | Xếp dọc ở điện thoại/máy tính bảng và đúng tỷ lệ 1 : 2 ở màn hình rộng, không dùng CSS Grid | 1280 px (vùng nội dung 1088 px, gap 48 px): `.contact-info` rộng 332,7 px, `.contact-form` rộng 707,3 px (đúng bản thiết kế) |
+| Phần B: `.form-field input, .form-field textarea` dùng `display: block; width: 100%; padding: 10px 12px; border: 1px solid #7d8c88; border-radius: 8px;` | Giữ | Ô nhập chiếm hết bề rộng khung biểu mẫu và đạt vùng chạm trên 44 px, màu viền nằm trong bảng màu | 390 px: ô nhập cao 47,6 px (10 + 25,6 + 10 + 2 px), vượt ngưỡng tối thiểu 44 px |
+| Phần B: `.form-field textarea` dùng `min-height: 160px;` và có thể kéo dãn tự do | Sửa | Đổi sang `height: 160px;` để khớp chiều cao cố định 160 px của bản thiết kế và tránh lệch bố cục ở 390 px | Sau khi sửa: `textarea` đúng 160 px theo mục 5 của `thiet_ke.md` |
+| Phần B: gợi ý thêm `:hover` đổi màu nền cho nút `Gửi lời nhắn` (`.button-primary`) và liên kết trong `.contact-list` | Loại bỏ | Môn học tới Session 12 chưa học lớp giả `:hover`, đề cấm sử dụng | Kiểm tra quy định kỹ thuật mục 4: không chứa lớp giả `:hover` trong `css/style.css` |
+| Phần C: `.project-card` dùng `display: flex; flex-direction: column;` và `.project-link` dùng `margin-top: auto;` | Giữ | Đẩy nút "Xem dự án" luôn sát đáy thẻ và thẳng hàng ở 768, 1024, 1280 px mà không dùng `position: absolute` hay lề âm | Các nút `.project-link` thẳng hàng dưới đáy thẻ dù tên dự án xuống 2 dòng ở 1024 px (thẻ rộng 222 px) |
+| Phần C: `.journey-list` xếp dọc trên điện thoại/máy tính bảng và `flex-direction: row` với `.journey-item { flex: 1; }` từ `1024px` | Giữ | Khớp đúng bố cục 1 / 1 / 3 mốc mỗi dòng và giữ nguyên bảng màu, viền trái 4 px xanh ngọc `#0b6e65` | 390 px & 768 px: 1 mốc/dòng; 1024 px & 1280 px: 3 mốc rộng bằng nhau trên 1 hàng |
+
+## Câu lệnh đã gửi AI
+
+"Viết CSS thuần cho Phần B (khối Liên hệ và biểu mẫu: .contact, .contact-layout, .contact-info, .contact-list, .contact-form, .form-hint, .form-field, label, input, textarea) và Phần C Nâng cao (căn nút .project-link sát đáy .project-card; khối .journey, .journey-list, 3 .journey-item) theo đúng bản bàn giao thiết kế thiet_ke.md: ưu tiên điện thoại trước, chỉ hai điểm ngắt min-width 768px và 1024px, chỉ dùng Flexbox và mô hình hộp, không Grid, không float, không :hover, không calc(), chỉ dùng màu HEX trong bảng màu."
